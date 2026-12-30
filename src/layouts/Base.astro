@@ -1,0 +1,41 @@
+---
+import {social} from '../social'
+import {getCollection} from 'astro:content'
+import './style.css'
+const {title}=Astro.props
+const path=Astro.url.pathname
+const en=path.startsWith('/en/')
+const root=en?'/en/':'/'
+const local=path.slice(root.length)
+const id=local.split('/')[1]
+const other=(en?'/':'/en/')+(!id||!local.startsWith('posts/')||(await getCollection(en?'posts':'english')).some(p=>p.id===id&&!p.data.draft)?local:'')
+const name=en?'Link Wang’s Lab Notes':'Link林的实验日记'
+const nav=en?['Home','Products & Tools','Blog','Contact Link']:['首页','产品和工具','博客','联系Link']
+---
+<!DOCTYPE html>
+<html lang={en?'en':'zh-CN'}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title?title+' · ':''}{name}</title><link rel="icon" href="/avatar.png"/></head>
+<body>
+<aside>
+<a class="identity" href={root}><img src="/avatar.png" alt={en?"Link Wang":"Link林"}/><div><small>LINK / LAB NOTES</small><strong>{name}</strong></div></a>
+<p><b>Builder &amp; World Explorer</b><br/>{en?'Indie developer · AI · Digital nomad':'独立开发 ｜ AI ｜ 数字游民'}</p>
+<div class="social">
+{social.map(x=><a href={x.url}>{x.name==='Email'&&!en?'邮箱':x.name} ↗</a>)}
+<a href={root+'contact/#accounts'}>{en?'WeChat · RedNote':'公众号 · 小红书'} →</a>
+</div>
+<div class="foot">© 2026 {en?"Link Wang":"Link林"}</div>
+</aside>
+<main>
+<header><nav>{['','#projects','blog/','contact/'].map((s,i)=><a href={root+s} class:list={{active:i===(local.startsWith('posts/')||local==='blog/'?2:local?3:0)}}>{nav[i]}</a>)}</nav>
+<a class="lang" href={other} lang={en?'zh':'en'}>{en?'中文':'EN'} ⇄</a></header>
+<slot/>
+</main>
+<script>
+const links=document.querySelectorAll('nav a')
+function sync(){
+if(document.querySelector('.cards'))links.forEach(a=>a.classList.toggle('active',(a as HTMLAnchorElement).pathname===location.pathname && (a as HTMLAnchorElement).hash===location.hash))
+const lang=document.querySelector<HTMLAnchorElement>('.lang')!
+lang.hash=location.hash
+}
+sync();window.addEventListener('hashchange',sync)
+</script>
+</body></html>

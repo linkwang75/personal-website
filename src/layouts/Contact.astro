@@ -1,0 +1,47 @@
+---
+import Base from './Base.astro'
+import {social,handle,email} from '../social'
+const en=Astro.url.pathname.startsWith('/en/')
+const title=en?'Contact Link':'联系Link'
+---
+<Base title={title}>
+<section class="hero"><small>GET IN TOUCH</small><h1>{title}</h1>
+<p>{en?'Tell me what you’re building, suggest a collaboration or share feedback.':'聊聊你在做的产品，分享使用反馈，或者一起探索合作机会。'}</p></section>
+<div id="accounts">
+{social.map(x=><a href={x.url}><b>{!en&&x.name==='Email'?'邮箱':x.name}</b>{x.value} ↗</a>)}
+{(en?['WeChat Official Account','RedNote']:['微信公众号','小红书']).map(name=><button type="button" data-copy={handle}><b>{name}</b>{handle} <small>{en?'Copy':'复制'}</small></button>)}
+</div>
+<h2>{en?'Leave a message':'给我留言'}</h2>
+<form action="/api/contact" method="post" data-en={en?'yes':'no'}>
+<label>{en?'Name':'怎么称呼你'}<input name="name" autocomplete="name" maxlength="80" required/></label>
+<label>{en?'Email':'回复邮箱'}<input name="email" type="email" autocomplete="email" maxlength="254" required/></label>
+<input name="website" hidden tabindex="-1" autocomplete="off"/>
+<label class="wide">{en?'Message':'留言内容'}<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+<p class="wide">{en?'Your details are saved so I can reply. Please leave out sensitive information.':'姓名、邮箱和留言会保存用于回复，请勿填写敏感信息。'}</p>
+<button>{en?'Submit message':'提交留言'} →</button>
+<output aria-live="polite" class="wide"></output>
+</form>
+<p>{en?'Prefer email?':'也可以直接写信给我'} <a href={'mailto:'+email}>{email}</a></p>
+</Base>
+<script>
+const form=document.querySelector('form')!
+const en=form.dataset.en==='yes'
+document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const s=b.querySelector('small')!
+ try{await navigator.clipboard.writeText(b.dataset.copy!);s.textContent=en?'Copied':'已复制'}catch{prompt(en?'Copy':'复制',b.dataset.copy)}
+})
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const btn=form.querySelector('button')!,out=form.querySelector('output')!
+ btn.disabled=true
+ out.textContent=en?'Submitting…':'提交中…'
+ try{
+ const response=await fetch(form.action,{method:'POST',body:new FormData(form),signal:AbortSignal.timeout(12000)})
+ const result=await response.json()
+ if(!response.ok||!result.ok)throw Error()
+ form.reset()
+ out.textContent=result.local?(en?'Test saved on this computer only.':'测试留言仅保存在本机。'):(en?'Thanks! Message received.':'留言已收到，谢谢！')
+ }catch{out.textContent=en?'Unable to submit. Try email below.':'提交失败，请稍后重试或使用下方邮箱。'}
+ finally{btn.disabled=false}
+}
+</script>

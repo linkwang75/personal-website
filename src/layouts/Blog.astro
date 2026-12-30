@@ -1,0 +1,23 @@
+---
+import {getCollection} from 'astro:content'
+import Base from './Base.astro'
+const en=Astro.url.pathname.startsWith('/en/')
+const posts=(await getCollection(en?'english':'posts')).filter(p=>!p.data.draft).sort((a,b)=>+b.data.date-+a.data.date)
+const title=en?'Blog':'博客'
+---
+<Base title={title}>
+<section class="hero"><small>FIELD NOTES</small><h1>{title}</h1></section>
+<div class="filters">
+<button data-tag="" aria-pressed="true">{en?'All':'全部'}</button>
+{[...new Set(posts.map(p=>p.data.tag))].map(tag=><button data-tag={tag} aria-pressed="false">{tag}</button>)}
+<a href="../rss.xml">RSS ↗</a>
+</div>
+{posts.map(({id,data})=><a class="row" data-category={data.tag} href={'../posts/'+id+'/'}><time>{data.date.toISOString().slice(0,10)}</time><b>{data.title}</b><em>{data.tag}</em> ↗</a>)}
+</Base>
+<script>
+const filters=document.querySelectorAll<HTMLButtonElement>('[data-tag]')
+filters.forEach(button=>button.onclick=()=>{
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ document.querySelectorAll<HTMLElement>('[data-category]').forEach(row=>row.hidden=!!button.dataset.tag&&row.dataset.category!==button.dataset.tag)
+})
+</script>

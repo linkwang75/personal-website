@@ -1,7 +1,8 @@
 ---
 import Base from './Base.astro'
-import {social,handle,email} from '../social'
+import {social,handle,email,wechat} from '../social'
 const en=Astro.url.pathname.startsWith('/en/')
+const mail=import.meta.env.PROD && import.meta.env.CONTACT_D1!=='true'
 const title=en?'Contact Link':'联系Link'
 ---
 <Base title={title}>
@@ -9,16 +10,16 @@ const title=en?'Contact Link':'联系Link'
 <p>{en?'Tell me what you’re building, suggest a collaboration or share feedback.':'聊聊你在做的产品，分享使用反馈，或者一起探索合作机会。'}</p></section>
 <div id="accounts">
 {social.map(x=><a href={x.url}><b>{!en&&x.name==='Email'?'邮箱':x.name}</b>{x.value} ↗</a>)}
-{(en?['WeChat Official Account','RedNote']:['微信公众号','小红书']).map(name=><button type="button" data-copy={handle}><b>{name}</b>{handle} <small>{en?'Copy':'复制'}</small></button>)}
+{(en?['WeChat Official Account','RedNote']:['微信公众号','小红书']).map((name,i)=><button type="button" data-copy={i?handle:wechat}><b>{name}</b>{i?handle:wechat} <small>{en?'Copy':'复制'}</small></button>)}
 </div>
 <h2>{en?'Leave a message':'给我留言'}</h2>
-<form action="/api/contact" method="post" data-en={en?'yes':'no'}>
+<form data-mail={mail?email:undefined} action={mail?"mailto:"+email:"/api/contact"} method="post" data-en={en?'yes':'no'}>
 <label>{en?'Name':'怎么称呼你'}<input name="name" autocomplete="name" maxlength="80" required/></label>
 <label>{en?'Email':'回复邮箱'}<input name="email" type="email" autocomplete="email" maxlength="254" required/></label>
 <input name="website" hidden tabindex="-1" autocomplete="off"/>
 <label class="wide">{en?'Message':'留言内容'}<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
-<p class="wide">{en?'Your details are saved so I can reply. Please leave out sensitive information.':'姓名、邮箱和留言会保存用于回复，请勿填写敏感信息。'}</p>
-<button>{en?'Submit message':'提交留言'} →</button>
+<p class="wide">{mail?(en?'This opens a draft in your email app. Press Send there to finish.':'将打开你的邮件应用，请在邮件中点击发送。'):en?'Your details are saved so I can reply. Please leave out sensitive information.':'姓名、邮箱和留言会保存用于回复，请勿填写敏感信息。'}</p>
+<button>{mail?(en?'Open email draft':'生成邮件草稿'):en?'Submit message':'提交留言'} →</button>
 <output aria-live="polite" class="wide"></output>
 </form>
 <p>{en?'Prefer email?':'也可以直接写信给我'} <a href={'mailto:'+email}>{email}</a></p>
@@ -33,6 +34,15 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(b=>b.onclick
 form.onsubmit=async e=>{
  e.preventDefault()
  const btn=form.querySelector('button')!,out=form.querySelector('output')!
+ if(form.dataset.mail){
+ const data=new FormData(form)
+ const body=String(data.get('message')).trim()
+ if(!body){out.textContent=en?'Enter a message':'请填写留言内容';return}
+ const text=body+'\n\n'+data.get('name')+' <'+data.get('email')+'>'
+ out.textContent=en?'Send in your email app. If it didn’t open, use the address below.':'请在邮件应用中发送。如未打开，请使用下方邮箱。'
+ location.href='mailto:'+form.dataset.mail+'?subject=Link%20Lab&body='+encodeURIComponent(text)
+ return
+ }
  btn.disabled=true
  out.textContent=en?'Submitting…':'提交中…'
  try{

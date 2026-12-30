@@ -1,4 +1,5 @@
 ---
+draft: true
 title: A letter for the day you need a little courage
 date: 2026-12-30
 tag: Product ideas

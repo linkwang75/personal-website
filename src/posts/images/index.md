@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 给实验日记搭个家，顺手解决 Markdown 配图
 date: 2026-12-30
 tag: 建站笔记

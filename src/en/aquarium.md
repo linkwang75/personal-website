@@ -1,4 +1,5 @@
 ---
+draft: true
 title: What if every friend were a fish in your aquarium?
 date: 2026-12-30
 tag: Product ideas

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: A home for my notes and their Markdown images
 date: 2026-12-30
 tag: Site notes

@@ -99,3 +99,7 @@ html[lang=en] header{flex-wrap:wrap}
 form{padding:16px}
 .social{gap:6px}.social>*{padding:6px 10px;font-size:13px}
 }
+.runshare{grid-column:1/-1;flex-direction:row;align-items:center;padding:22px}
+.runshare svg{flex:none}
+article h2{display:block;line-height:1.5}
+@media(max-width:500px){.runshare{padding:14px}.runshare svg{width:52px}}

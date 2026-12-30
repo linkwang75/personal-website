@@ -1,7 +1,7 @@
 import {getCollection} from 'astro:content'
 export async function GET({url}: {url:URL}){
  const en=url.pathname.startsWith('/en/')
- const root=en?'/en/':'/'
+ const root='https://linkwang.pages.dev'+(en?'/en/':'/')
  const posts=(await getCollection(en?'english':'posts')).filter(p=>!p.data.draft).sort((a,b)=>+b.data.date-+a.data.date)
  const name=en?'Link Wang’s Lab Notes':'Link林的实验日记'
  const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')

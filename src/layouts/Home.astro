@@ -3,15 +3,16 @@ import Base from './Base.astro'
 import {getCollection} from 'astro:content'
 const en=Astro.url.pathname.startsWith('/en')
 const posts=(await getCollection(en?'english':'posts')).filter(p=>!p.data.draft).sort((a,b)=>+b.data.date-+a.data.date)
-const projects=[['aquarium','fish','FriendFish',en?'An aquarium filled with friends and their notes.':'让每个朋友变成水族馆里的一条鱼。'],['letters','mail','Open When',en?'A letter to open when the time feels right.':'写一封信，留给未来的某个时刻。']]
 ---
 <Base>
 <section class="hero"><small>● &nbsp; {'BUILD · EXPLORE · WRITE'}</small>
 <h1>{en?'Hi, I’m ':'你好，我是 '}<span>{en?"Link Wang":"Link林"}</span></h1>
 <p>{en?'I write about the tools I build, working with AI and life on the road.':'我在这里分享自己做的工具、AI 实践，还有路上的见闻。'}</p></section>
 <h2 id="projects"><i>01</i>{en?'Products & Tools':'产品和工具'}</h2>
-<div class="cards">{projects.filter(([id])=>posts.some(p=>p.id===id)).map(([id,img,title,text])=>
-<a class="card" href={'posts/'+id+'/'}><img src={'/'+img+'.png'} alt=""/><div><small>{en?'CONCEPT':'构想'} ↗</small><b>{title}</b><p>{text}</p></div></a>)}</div>
+<div class="cards">
+<a class="card runshare" href="https://runshare.org/" target="_blank" rel="noopener">
+<svg width="78" height="78" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="#162c3e"/><g fill="none" stroke="#dbfa38" stroke-width="2"><circle cx="40" cy="40" r="24"/><ellipse cx="40" cy="40" rx="11" ry="24"/><path d="M16 40h48M21 26Q40 35 59 26M21 54Q40 45 59 54"/></g></svg>
+<div><small>RUNSHARE.ORG ↗</small><b>{en?'RunShare':'海外说 RunShare'}</b><p>{en?'Firsthand stories in Chinese about studying, working and settling abroad.':'关于出国，听听过来人怎么说。分享留学、海外工作和旅居经历的中文社区。'}</p></div></a></div>
 <h2 id="writing"><i>02</i>{en?'Latest posts':'最新博客'}<a class="more" href="blog/">{en?"All posts":"全部文章"} →</a></h2>
 {posts.slice(0,4).map(({id,data})=><a class="row" href={'posts/'+id+'/'}><time>{data.date.toISOString().slice(0,10)}</time><b>{data.title}</b><em>{data.tag}</em> ↗</a>)}
 </Base>

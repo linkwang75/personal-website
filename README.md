@@ -33,3 +33,7 @@ draft: true
 
 npm run dev 的测试留言仅写入系统临时目录 link-lab-local/messages.jsonl。npm run preview 仅用于检查静态页面。
 部署 Cloudflare Pages 时使用 npm run build 和 dist，保留根目录 functions 文件夹。创建 D1 数据库，执行 schema.sql 并为 Pages 绑定 DB 后重新部署。在 D1 控制台执行 SELECT * FROM messages ORDER BY id DESC 查看留言。没有邮件通知。使用独立的预览数据库，公开推广前为 /api/contact 配置请求限流。
+
+## 当前线上版本
+
+https://linkwang.pages.dev/ 使用 Cloudflare Pages 直接上传。推送 GitHub 后还要执行 npm run build 和 wrangler pages deploy dist --project-name linkwang --branch main。生产环境默认使用邮件草稿。D1 创建并绑定后，构建时设置 CONTACT_D1=true 再部署。切换域名时更新 src/pages/rss.xml.ts。首页产品卡直接维护在 src/layouts/Home.astro。

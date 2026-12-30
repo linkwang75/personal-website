@@ -10,6 +10,8 @@ I’m Link Wang. I write about building small products, working with AI and find
 
 ## 从这里开始
 
+[Markdown 文章目录](blog/) · [首篇中文原文](blog/living-abroad/index.md) · [English Markdown](blog/living-abroad/en.md)
+
 - [为什么我向往旅居的生活](https://linkwang.pages.dev/posts/living-abroad/) · [English translation](https://linkwang.pages.dev/en/posts/living-abroad/) — 从大理、清迈到巴厘岛，我想把工作、网球和探索放进同一种日常。
 - [海外说 RunShare](https://runshare.org/) · [产品更新与反馈](https://github.com/linkwang75/runshare-public) — 看看在海外生活、求学和工作的人怎样做选择。
 - [X](https://x.com/heylinkwang) · 公众号「Link林的探索日记」· 小红书「Link林在探索」
@@ -29,8 +31,8 @@ npm run dev
 
 | 路径 | 内容 |
 | --- | --- |
-| src/posts/slug/index.md | 中文原文，配图保存在同一目录 |
-| src/en/slug.md | 同名英文译文 |
+| blog/slug/index.md | 中文原文，配图保存在同一目录 |
+| blog/slug/en.md | 同名英文译文 |
 | src/layouts/Home.astro | 首页与产品卡片 |
 | src/layouts/Base.astro、style.css | 导航、个人介绍和响应式样式 |
 | src/social.ts | 社交账号 |

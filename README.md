@@ -1,39 +1,42 @@
-# Link林的实验日记
+# Link林的实验日记 · Link Wang’s Lab Notes
 
-安装 Node.js 22.12+，运行 npm ci 和 npm run dev。npm run build 构建到 dist，npm run preview 预览成品。
+**Builder & World Explorer** · 独立开发 ｜ AI ｜ 数字游民
 
-## 发文章
+[中文首页](https://linkwang.pages.dev/) · [English](https://linkwang.pages.dev/en/) · [博客](https://linkwang.pages.dev/blog/) · [RSS](https://linkwang.pages.dev/rss.xml) · [联系 Link](https://linkwang.pages.dev/contact/)
 
-新建 src/posts/my-first-build/index.md。文件夹名用英文短横线，发布后尽量保持不变，它决定文章地址。把 screenshot.webp 放在同一文件夹。
+你好，我是 Link林。我想去不同的地方生活，也想做出一些自己的产品。这里记录我在路上遇到的人、用 AI 做产品的过程，以及那些让我改变想法的实验。
 
-```md
----
-title: 我的第一次实验
-date: 2026-12-30
-tag: AI 实践
-draft: true
----
+I’m Link Wang. I write about building small products, working with AI and finding a daily rhythm in new places. This repository contains the site and its bilingual Markdown posts.
 
-正文。
+## 从这里开始
 
-![产品首页截图](./screenshot.webp)
+- [为什么我向往旅居的生活](https://linkwang.pages.dev/posts/living-abroad/) · [English translation](https://linkwang.pages.dev/en/posts/living-abroad/) — 从大理、清迈到巴厘岛，我想把工作、网球和探索放进同一种日常。
+- [海外说 RunShare](https://runshare.org/) · [产品更新与反馈](https://github.com/linkwang75/runshare-public) — 看看在海外生活、求学和工作的人怎样做选择。
+- [X](https://x.com/heylinkwang) · 公众号「Link林的探索日记」· 小红书「Link林在探索」
+
+## 本地运行
+
+使用 Node.js 22.12+ 和 npm。网站基于 Astro、TypeScript 和 Markdown，静态页面无需数据库。
+
+```sh
+npm ci
+npm run dev
 ```
 
-准备好后将 draft 改成 false，保存并检查首页和正文。true 会排除页面，但不保护 Git 仓库里的原文。提交时连同图片一起提交。推荐将图片缩到 1600px 宽以内，上传前去除敏感信息。照片原片、视频和私人笔记放在仓库外。
+运行 `npm run build` 生成 dist，再用 `npm run preview` 预览。线上使用 Cloudflare Pages 直接上传，推送 GitHub 不会自动发布。联系页默认打开访客的邮件草稿。
 
-## 维护
+## 内容结构
 
-首页作品在 src/layouts/Home.astro 的 projects 数组里，第一项是文章文件夹名。联系页在 src/layouts/Contact.astro。导航和样式在 src/layouts/Base.astro。站点插画已生成，按需运行 node art.mjs 重新生成。示例文章可以删除，相关作品卡会自动隐藏。
+| 路径 | 内容 |
+| --- | --- |
+| src/posts/slug/index.md | 中文原文，配图保存在同一目录 |
+| src/en/slug.md | 同名英文译文 |
+| src/layouts/Home.astro | 首页与产品卡片 |
+| src/layouts/Base.astro、style.css | 导航、个人介绍和响应式样式 |
+| src/social.ts | 社交账号 |
 
-## 双语和个人资料
+**这是公开仓库。** `draft: true` 只会让文章从网站和 RSS 隐藏，提交后的文件和 Git 历史仍然公开。私人草稿、读者留言和原始照片请保留在仓库外。
 
-中文 src/posts/slug/index.md 对应英文 src/en/slug.md。两份使用相同的 slug。缺少对应译文时语言切换会回到目标语言首页。头像文件为 public/avatar.png，社媒链接在 src/social.ts。作品卡片在 src/layouts/Home.astro，样式在 src/layouts/style.css。上线前为 RSS 的相对链接配置正式站点地址。
+发现错别字、失效链接或显示问题，欢迎[提交 Issue](https://github.com/linkwang75/personal-website/issues)。转载文章或使用头像前请先联系作者。
 
-## 联系表单
-
-npm run dev 的测试留言仅写入系统临时目录 link-lab-local/messages.jsonl。npm run preview 仅用于检查静态页面。
-部署 Cloudflare Pages 时使用 npm run build 和 dist，保留根目录 functions 文件夹。创建 D1 数据库，执行 schema.sql 并为 Pages 绑定 DB 后重新部署。在 D1 控制台执行 SELECT * FROM messages ORDER BY id DESC 查看留言。没有邮件通知。使用独立的预览数据库，公开推广前为 /api/contact 配置请求限流。
-
-## 当前线上版本
-
-https://linkwang.pages.dev/ 使用 Cloudflare Pages 直接上传。推送 GitHub 后还要执行 npm run build 和 wrangler pages deploy dist --project-name linkwang --branch main。生产环境默认使用邮件草稿。D1 创建并绑定后，构建时设置 CONTACT_D1=true 再部署。切换域名时更新 src/pages/rss.xml.ts。首页产品卡直接维护在 src/layouts/Home.astro。
+**Build. Explore. Play.**
